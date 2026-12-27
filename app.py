@@ -1,5 +1,5 @@
 import os
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 name = os.getenv("NAME", "World")
 
@@ -9,4 +9,4 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(f"Hello {name} from a container!\n".encode())
 
-HTTPServer(("0.0.0.0", 8000), Handler).serve_forever()
+ThreadingHTTPServer(("0.0.0.0", 8000), Handler).serve_forever()
